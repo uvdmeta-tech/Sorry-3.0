@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#210d1c">
+<title>10,000 Sorrys — For Ashi 💗</title>
+<style>
+*{box-sizing:border-box}
+:root{--pink:#ffd5e5;--rose:#ff8db8;--cream:#fff8fb;--ink:#351b2a}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:#210d1c;overflow-x:hidden}
+#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:brightness(.42) saturate(.8)}
+.veil{position:fixed;inset:0;background:linear-gradient(135deg,rgba(28,8,22,.68),rgba(83,19,49,.62));z-index:-2}
+main{width:min(900px,92%);margin:0 auto;padding:34px 0 60px}
+.hero{text-align:center;padding:34px 12px 26px}
+.kicker{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#ffd3e4}
+h1{font-size:clamp(38px,8vw,74px);line-height:1.02;margin:16px 0;color:#fff0f6;text-shadow:0 4px 22px #ff8db855}
+.subtitle{font-size:clamp(17px,3.5vw,24px);color:#ffd5e5}
+.card{background:rgba(255,247,251,.94);color:var(--ink);border:1px solid #ffd5e5;border-radius:26px;padding:clamp(18px,4vw,38px);box-shadow:0 18px 60px #0006;backdrop-filter:blur(7px)}
+.picture{width:100%;max-height:560px;object-fit:contain;border-radius:18px;background:#fff;margin:0 auto 24px;display:block}
+h2{text-align:center;color:#a53f70;font-size:clamp(25px,5vw,39px);margin:18px 0}
+.letter{font-size:clamp(17px,3.3vw,21px);line-height:1.8}
+.letter p{margin:0 0 18px}
+.signature{text-align:center;font-size:25px;color:#a53f70;margin:28px 0 4px}
+.sorry-box{margin-top:26px;text-align:center;padding:24px 12px;border-radius:20px;background:linear-gradient(135deg,#ffe6ef,#fff7fb)}
+.sorry-count{font-size:clamp(35px,8vw,64px);font-weight:bold;color:#b13d74}
+.sorry-label{font:13px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#88445f}
+.sorry-wall{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:7px}
+.sorry-word{font:13px Arial,sans-serif;background:#fff;border:1px solid #f8c5d9;border-radius:20px;padding:8px 4px;color:#a33b6b}
+button{display:block;margin:28px auto 0;border:0;border-radius:30px;padding:14px 24px;background:#b83e78;color:white;font-size:16px;cursor:pointer;box-shadow:0 7px 18px #b83e7844}
+footer{text-align:center;color:#ffd9e7;font-size:14px;padding:28px 10px}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.3}
+@media(max-width:500px){main{padding-top:16px}.hero{padding-top:25px}.card{border-radius:20px}}
+</style>
+</head>
+<body>
+<video id="bgVideo" autoplay muted loop playsinline preload="auto">
+  <source src="sorry-background.mp4" type="video/mp4">
+</video>
+<div class="veil"></div>
+<main>
+  <header class="hero">
+    <div class="kicker">A little page, a very big apology</div>
+    <h1>I'm truly sorry,<br>Ashi 💗</h1>
+    <div class="subtitle">For the words I wish I could take back, and the feelings I never wanted to hurt.</div>
+  </header>
+  <section class="card">
+    <img class="picture" src="sorry-picture.jpg" alt="Cute little characters highlighting the most important thing">
+    <h2>To my sweetest Ashi</h2>
+    <div class="letter">
+      <p>I’m sorry. Not just because things feel different now, and not just because I wish everything could go back to how it was. I’m sorry because your feelings matter, and I should have treated them with more care.</p>
+      <p>Sometimes words leave our hearts before our minds have had the chance to think. But that doesn’t make hurtful words okay. I wish I had paused, understood you better, and chosen gentleness instead.</p>
+      <p>You deserve kindness, patience, honesty, and respect. You deserve to feel heard—not confused, not pressured, and never like your feelings are too much. I’m sorry if I made you feel otherwise.</p>
+      <p>I can’t erase what happened with a pretty page or a thousand sweet words. All I can do is mean this apology, learn from it, and try to be more thoughtful from here. I won’t ask you to forgive me before you’re ready, or expect you to pretend nothing happened.</p>
+      <p>If you ever feel like talking, I’ll listen with an open heart. If you need space, I’ll respect that too. No pressure—just a sincere apology, and a wish that your heart feels lighter.</p>
+      <p>And if I could underline one thing in this whole little page, it would be this: <strong>you matter, your feelings matter, and I’m sorry I didn’t show that well enough.</strong></p>
+    </div>
+    <div class="signature">With a truly sorry heart 💗</div>
+    <div class="sorry-box">
+      <div class="sorry-count">10,000</div>
+      <div class="sorry-label">Sorrys, all meant sincerely</div>
+      <p style="font-size:18px;line-height:1.6">One for every moment I wish I had chosen better words. And one more—not to make you feel obligated, but because I genuinely am sorry.</p>
+      <button id="showSorry">Open all 10,000 sorrys 💌</button>
+      <div id="sorryWall" class="sorry-wall" hidden></div>
+    </div>
+  </section>
+  <footer>Made with care, not to pressure you—just to say I'm sorry. 🌷</footer>
+</main>
+<script>
+const wall=document.getElementById('sorryWall');
+document.getElementById('showSorry').addEventListener('click',()=>{
+  if(wall.childElementCount===0){
+    const fragment=document.createDocumentFragment();
+    for(let i=1;i<=10000;i++){
+      const span=document.createElement('span');
+      span.className='sorry-word';
+      span.textContent='Sorry 💗';
+      span.title='Sorry number '+i;
+      fragment.appendChild(span);
+    }
+    wall.appendChild(fragment);
+  }
+  wall.hidden=!wall.hidden;
+  document.getElementById('showSorry').textContent=wall.hidden?'Open all 10,000 sorrys 💌':'Hide the 10,000 sorrys';
+});
+document.getElementById('bgVideo').play().catch(()=>{});
+</script>
+</body>
+</html>
